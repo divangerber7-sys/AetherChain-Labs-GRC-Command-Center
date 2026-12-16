@@ -6,6 +6,10 @@ import crypto from 'node:crypto';
 const base = fs.readFileSync(new URL('./AetherChain_Labs_v1_Final_Clean.html', import.meta.url), 'utf8');
 const adapter = fs.readFileSync(new URL('./adapter.js', import.meta.url), 'utf8');
 const snapshot = fs.readFileSync(new URL('../phase0/notion-snapshot.json', import.meta.url), 'utf8').trim();
+// Full Notion export (all properties, record page content, documentation pages). Fictional data, no Notion IDs.
+const fullRaw = JSON.parse(fs.readFileSync(new URL('../data/notion-full.json', import.meta.url), 'utf8'));
+const full = JSON.stringify(fullRaw, (k, v) => typeof v === 'string' ? v.replace(/\s*\u2013\s*/g, ' to ').replace(/\s*\u2014\s*/g, ', ') : v);
+if (/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/.test(full)) throw new Error('Notion ID found in full export');
 let s = base;
 const log = [];
 function rep(find, replace, note) {
@@ -27,6 +31,7 @@ rep('<button class="btn primary">Save locally</button>', '<button class="btn pri
 
 // 2. Embedded read-only Notion snapshot (fictional data, no Notion page IDs or secrets).
 rep('</div></div><script>', `</div></div><script id="notion-snapshot" type="application/json">${snapshot.replace(/</g, '\\u003c')}</script><script>`, 'embed snapshot');
+rep('<script id="notion-snapshot"', `<script id="notion-full" type="application/json">${full.replace(/</g, '\\u003c')}</script><script id="notion-snapshot"`, 'embed full export');
 
 // 3. Disclaimer becomes mode-aware.
 rep("const disclaimer='<div class=\"notice\">", "let disclaimer='';const _demoDisclaimer='<div class=\"notice\">", 'disclaimer variable');
@@ -101,11 +106,19 @@ rep("state={data:structuredClone(SEED),history:[],workflow:{stage:0,passed:false
 rep("modules:MODULES.filter(m=>state.data[m[0]]).map(m=>({module:m[0],notionDatabaseId:'',properties:Object.keys(state.data[m[0]][0]||{}),relations:[]}))", "modules:MAPPING.map(r=>({module:r[0],notionSource:r[1],classification:r[2]}))", 'mapping template');
 
 // 16. About page first: navigation, default page and renderer.
-rep('const MODULES=[["dashboard", "Command Center", "◈"],', 'const MODULES=[["about", "About this project", "ⓘ"], ["dashboard", "Command Center", "◈"],', 'about module');
+rep('const MODULES=[["dashboard", "Command Center", "◈"],', 'const MODULES=[["about", "About this project", "ⓘ"], ["library", "Documentation library", "▦"], ["dashboard", "Command Center", "◈"],', 'about module');
 rep("class=\"nav ${m[0]==='dashboard'?'active':''}\"", "class=\"nav ${m[0]==='about'?'active':''}\"", 'about nav active');
 rep('<h1 id="heading">Command Center</h1><div class="muted" id="subheading">Risk, controls, remediation and assurance in one view</div>', '<h1 id="heading">About this project</h1><div class="muted" id="subheading">Fictional GRC programme by Divan Gerber, built on Notion</div>', 'about heading');
 rep("let page='dashboard',search=''", "let page='about',search=''", 'default page');
-rep("if(page==='dashboard')dashboard();else if", "if(page==='about')about();else if(page==='dashboard')dashboard();else if", 'about render');
+rep("if(page==='dashboard')dashboard();else if", "if(page==='about')about();else if(page==='library')library();else if(page==='dashboard')dashboard();else if", 'about render');
+// 18. Drill-down: every record, metric and document opens in full.
+rep("else if(page==='integration')integration();else operational()}", "else if(page==='integration')integration();else operational();afterRender()}", 'linkify after render');
+rep("function detail(id){selected=id;", "function detail(id){selected=id;if(MODE!=='demo'&&FX().rec[id]){const dd=$('detail');if(dd)dd.innerHTML='';return openRec(id)}", 'detail opens full record');
+rep("({title:'Critical risk',detail:r.name,", "({title:'Critical risk',id:r.id,detail:r.name,", 'priority id risk');
+rep("({title:'Overdue action',detail:a.name,", "({title:'Overdue action',id:a.id,detail:a.name,", 'priority id action');
+rep("({title:'Failed validation',detail:t.name,", "({title:'Failed validation',id:t.id,detail:t.name,", 'priority id test');
+rep("({title:'Evidence expired',detail:e.name,", "({title:'Evidence expired',id:e.id,detail:e.name,", 'priority id evidence');
+rep('<div>${esc(x.detail)}</div><button class="btn" data-go="${x.go}">Investigate ↗</button>', '<div>${esc(x.id)} · ${esc(x.detail)}</div><button class="btn" data-jump="${x.go}" data-id="${esc(x.id)}">Open record ↗</button>', 'priority opens record');
 rep("$('subheading').textContent=MODULES.find(x=>x[0]===v)?.[3]||''", "$('subheading').textContent=v==='about'?'Fictional GRC programme by Divan Gerber, built on Notion':v==='dashboard'?'Risk, controls, remediation and assurance in one view':''", 'subheading');
 // 17. Richer tables on module screens.
 rep('<thead><tr><th>ID</th><th>Record</th><th>Status</th><th>Details</th></tr></thead><tbody>${filtered.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td>${pill(r.status)}</td><td>', '<thead><tr><th>ID</th><th>Record</th><th>Status</th>${extraHead()}<th>Details</th></tr></thead><tbody>${filtered.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td>${pill(r.status)}</td>${extraCells(r)}<td>', 'extra columns');
@@ -118,7 +131,7 @@ rep("classification:r[2]}))})});render();\n</script>", "classification:r[2]}))})
 rep('/*__ADAPTER__*/', adapter, 'adapter insertion');
 
 // Final checks: no secrets, no em/en dashes in new UI text, adapter present once.
-const added = s.replace(snapshot.replace(/</g, '\\u003c'), '');
+const added = s.replace(snapshot.replace(/</g, '\\u003c'), '').replace(full.replace(/</g, '\\u003c'), '');
 if (/secret_|ntn_/.test(added)) throw new Error('Possible token in output');
 const dashes = (adapter + fs.readFileSync(new URL(import.meta.url), 'utf8')).match(/[\u2013\u2014]/g);
 if (dashes) throw new Error('Em or en dash found in new wording');

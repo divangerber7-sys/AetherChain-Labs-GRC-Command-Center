@@ -18,7 +18,8 @@ with sync_playwright() as p:
     check('About links to the source repository', pg.get_attribute('a[href*="github.com/divangerber7-sys"]','target')=='_blank')
     pg.screenshot(path='verify/00-about.png', full_page=True)
     pg.click('[data-jump="tests"][data-id="TST-002"]'); pg.wait_for_timeout(150)
-    check('About story buttons open the linked record', pg.inner_text('#heading')=='Control Testing' and 'TST-002' in pg.inner_text('#detail'))
+    dw=pg.inner_text('#dwBody'); check('About story buttons open the full linked record', pg.inner_text('#heading')=='Control Testing' and 'TST-002' in dw and 'Random selection' in dw and 'SIM-EV-007' in dw, dw[:80])
+    pg.click('#dwClose')
     pg.click('[data-nav="dashboard"]'); pg.wait_for_timeout(150)
     stats=[s.inner_text() for s in pg.query_selector_all('.stat strong')]
     check('Command Center figures from Notion (critical, overdue, failed, expired)', stats[:4]==['1','2','2','1'], stats)
@@ -26,7 +27,7 @@ with sync_playwright() as p:
     mods=[m for m in pg.eval_on_selector_all('[data-nav]','els=>els.map(e=>e.dataset.nav)')]
     for m in mods:
         pg.click(f'[data-nav="{m}"]'); pg.wait_for_timeout(120)
-    check('All 22 modules render without errors (snapshot)', not errors and len(mods)==22, errors[:3])
+    check('All 23 modules render without errors (snapshot)', not errors and len(mods)==23, errors[:3])
     pg.click('[data-nav="vendors"]'); pg.wait_for_timeout(100); check('Module tables show extra columns', 'Criticality' in pg.inner_text('thead') and 'Next review' in pg.inner_text('thead'))
     pg.click('[data-nav="frameworks"]'); pg.wait_for_timeout(100); check('No truncated framework titles', '…' not in pg.inner_text('tbody'))
     check('Connected option disabled until API configured', pg.evaluate("document.getElementById('optConnected').disabled") and 'after API deployment' in pg.inner_text('#optConnected'))
@@ -38,11 +39,30 @@ with sync_playwright() as p:
     pg.screenshot(path='verify/02-risk-intelligence.png')
     # detail and relation jump
     pg.click('[data-open="R-002"]'); pg.wait_for_timeout(150)
-    d=pg.inner_text('#detail')
+    d=pg.inner_text('#dwBody')
     check('Risk detail lists Notion relations', 'CTL-005' in d and 'ACT-002' in d and 'FND-001' in d)
     check('Snapshot is read-only (no edit, add disabled)', 'Read-only Notion snapshot' in d and pg.is_disabled('.tools .btn.primary'))
-    pg.click('[data-jump="controls"][data-id="CTL-005"]'); pg.wait_for_timeout(150)
-    check('AT-07 linked control opens', 'CTL-005' in pg.inner_text('#detail') and 'Leaver deprovisioning' in pg.inner_text('#detail'))
+    pg.click('#dwBody [data-rec="CTL-005"]'); pg.wait_for_timeout(150)
+    d=pg.inner_text('#dwBody'); check('AT-07 linked control opens in full', 'CTL-005' in d and 'Leaver deprovisioning' in d and 'Linked records' in d)
+    pg.click('#dwBack'); pg.wait_for_timeout(100); check('Drill-down back button returns to the previous record', 'R-002' in pg.inner_text('#dwBody'))
+    pg.click('#dwClose')
+    # Drill-down everywhere: every record opens, IDs in text are links, metrics and documents open
+    allids=pg.evaluate("Object.keys(FX().rec)"); bad=[i for i in allids if not pg.evaluate("id=>{if(!openRec(id))return false;const t=document.getElementById('dwBody').textContent;return t.includes(id)&&t.includes('Fictional')&&!t.includes('undefined')}", i)]
+    check('Every one of the 199 Notion records opens with its data', len(allids)==199 and not bad, bad[:5]); pg.evaluate("closeDrawer()")
+    pg.click('[data-nav="evidence"]'); pg.wait_for_timeout(150); pg.click('#content .reflink:text-is("SIM-EV-007")'); pg.wait_for_timeout(150)
+    d=pg.inner_text('#dwBody'); check('Evidence opens with what it demonstrates, limits and linked tests', 'WHAT IT DEMONSTRATES' in d.upper() and 'TST-002' in d, d[:80]); pg.click('#dwClose')
+    pg.click('[data-nav="dashboard"]'); pg.wait_for_timeout(150); nm=pg.locator('#content [data-metric]').count()
+    pg.click('#content .stat[data-metric="Failed control tests"]'); pg.wait_for_timeout(150); d=pg.inner_text('#dwBody')
+    check('Command Center figures and bars open the records behind them', nm>=16 and '2 records' in d and 'TST-002' in d, nm)
+    pg.click('#dwBody [data-rec="TST-002"]'); pg.wait_for_timeout(100); check('Records in a metric list open in full', 'Random selection' in pg.inner_text('#dwBody')); pg.click('#dwClose')
+    pg.click('#content [data-jump][data-id] >> nth=0'); pg.wait_for_timeout(150); check('Requires attention items open the exact record', 'Linked records' in pg.inner_text('#dwBody')); pg.click('#dwClose')
+    pg.click('[data-nav="library"]'); pg.wait_for_timeout(150); nd=pg.locator('#content [data-doc]').count()
+    pg.click('#content [data-doc="Risk Methodology & Appetite"]'); pg.wait_for_timeout(150); d=pg.inner_text('#dwBody')
+    check('Documentation library opens all 21 Notion pages in full', nd==21 and 'Critical' in d and len(d)>800, nd)
+    pg.screenshot(path='verify/07-drilldown-document.png'); pg.click('#dwClose')
+    pg.click('[data-nav="incidents"]'); pg.wait_for_timeout(150); pg.click('#content [data-open="INC-001"]'); pg.wait_for_timeout(150)
+    check('Incident opens with its decision log page content', 'Record page content' in pg.inner_text('#dwBody')); pg.screenshot(path='verify/08-drilldown-incident.png'); pg.click('#dwClose')
+    pg.click('[data-nav="tests"]'); pg.wait_for_timeout(150); pg.click('#content [data-open="TST-002"]'); pg.wait_for_timeout(150); pg.screenshot(path='verify/09-drilldown-test.png'); pg.click('#dwClose')
     # workbench groups exact Notion vocab
     pg.click('[data-nav="actions"]'); pg.wait_for_timeout(150)
     tiles=pg.inner_text('.stats'); check('Remediation board uses Notion statuses', 'Awaiting validation' in tiles and 'Not started' in tiles, tiles.replace('\n',' | ')[:160])
@@ -71,7 +91,7 @@ with sync_playwright() as p:
     pg.click('#saveConn'); pg.wait_for_load_state(); pg.wait_for_timeout(1500); pg.click('[data-nav="dashboard"]'); pg.wait_for_timeout(150)
     check('AT-02 Connected Mode loads live records (viewer)', 'CONNECTED' in pg.inner_text('#modeBadge') and [s.inner_text() for s in pg.query_selector_all('.stat strong')][:4]==['1','2','2','1'], pg.inner_text('#modeBadge'))
     pg.click('[data-nav="risks"]'); pg.wait_for_timeout(100); pg.click('[data-open="R-003"]'); pg.wait_for_timeout(100)
-    check('AT-16 viewer has no edit button', 'not enabled for this module or your role' in pg.inner_text('#detail'))
+    check('AT-16 viewer has no edit button', 'not enabled for this module or your role' in pg.inner_text('#dwBody')); pg.click('#dwClose')
     # Editor writes
     pg.evaluate("sessionStorage.setItem('aetherchain-api-key','"+'e'*40+"')"); pg.reload(); pg.wait_for_timeout(1500)
     pg.click('[data-nav="risks"]'); pg.wait_for_timeout(100); pg.click('[data-open="R-003"]'); pg.wait_for_timeout(100); pg.click('#edit'); pg.wait_for_timeout(100)

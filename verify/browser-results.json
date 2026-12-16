@@ -20,9 +20,9 @@
   "detail": ""
  },
  {
-  "check": "About story buttons open the linked record",
+  "check": "About story buttons open the full linked record",
   "pass": true,
-  "detail": ""
+  "detail": "CONTROL TESTS \u00b7 FICTIONAL / SIMULATED RECORD\nTST-002\n\nConfirm leaver access is r"
  },
  {
   "check": "Command Center figures from Notion (critical, overdue, failed, expired)",
@@ -30,7 +30,7 @@
   "detail": "['1', '2', '2', '1']"
  },
  {
-  "check": "All 22 modules render without errors (snapshot)",
+  "check": "All 23 modules render without errors (snapshot)",
   "pass": true,
   "detail": "[]"
  },
@@ -70,7 +70,47 @@
   "detail": ""
  },
  {
-  "check": "AT-07 linked control opens",
+  "check": "AT-07 linked control opens in full",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Drill-down back button returns to the previous record",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Every one of the 199 Notion records opens with its data",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "Evidence opens with what it demonstrates, limits and linked tests",
+  "pass": true,
+  "detail": "EVIDENCE REGISTER \u00b7 FICTIONAL / SIMULATED RECORD\nSIM-EV-007\n\nQ4 2026 leaver depr"
+ },
+ {
+  "check": "Command Center figures and bars open the records behind them",
+  "pass": true,
+  "detail": "21"
+ },
+ {
+  "check": "Records in a metric list open in full",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Requires attention items open the exact record",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Documentation library opens all 21 Notion pages in full",
+  "pass": true,
+  "detail": "21"
+ },
+ {
+  "check": "Incident opens with its decision log page content",
   "pass": true,
   "detail": ""
  },
