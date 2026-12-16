@@ -1,0 +1,20 @@
+# Cloudflare Worker for the fictional AetherChain Labs GRC API.
+# Secrets are NOT stored here. Set them with:
+#   npx wrangler secret put NOTION_TOKEN   (internal integration secret, starts with ntn_ or secret_)
+#   npx wrangler secret put AUTH_KEYS      (JSON map of SHA-256 key hashes to {name, role}; see scripts/new-key.mjs)
+name = "aetherchain-grc-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Exact origin(s) of the published frontend, comma separated. No wildcards.
+ALLOWED_ORIGIN = "https://YOUR-GITHUB-USER.github.io"
+# Feature flags: start read-only (Phase A). Enable modules one by one (Phase B).
+WRITE_MODULES = ""
+CREATE_MODULES = ""
+
+# Server-side audit store. Create with: npx wrangler kv namespace create AUDIT_KV
+# then paste the id below and uncomment.
+# [[kv_namespaces]]
+# binding = "AUDIT_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"

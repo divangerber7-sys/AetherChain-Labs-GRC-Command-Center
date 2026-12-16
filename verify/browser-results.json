@@ -1,0 +1,147 @@
+[
+ {
+  "check": "Snapshot is default mode",
+  "pass": true,
+  "detail": "NOTION SNAPSHOT \u00b7 READ-ONLY"
+ },
+ {
+  "check": "About this project is the first screen",
+  "pass": true,
+  "detail": "About this project"
+ },
+ {
+  "check": "About figures come from Notion data",
+  "pass": true,
+  "detail": "['6', '38', '51', '534']"
+ },
+ {
+  "check": "About links to the source repository",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "About story buttons open the linked record",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Command Center figures from Notion (critical, overdue, failed, expired)",
+  "pass": true,
+  "detail": "['1', '2', '2', '1']"
+ },
+ {
+  "check": "All 22 modules render without errors (snapshot)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "Module tables show extra columns",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "No truncated framework titles",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Connected option disabled until API configured",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Risk register shows 6 Notion risks",
+  "pass": true,
+  "detail": "6"
+ },
+ {
+  "check": "Residual scores shown from both inputs; trends Unavailable",
+  "pass": true,
+  "detail": "R-001 \u00b7 Compromise of production signing key\tVP Engineering\tCritical 20\tUnavailable\tHigh 15\tMitigate\tReview\nR-002 \u00b7 Late"
+ },
+ {
+  "check": "Risk detail lists Notion relations",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Snapshot is read-only (no edit, add disabled)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "AT-07 linked control opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Remediation board uses Notion statuses",
+  "pass": true,
+  "detail": "Not started | 3 | Calculated from records | In progress | 1 | Calculated from records | Blocked | 1 | Calculated from records | Awaiting validation | 1 | Calcul"
+ },
+ {
+  "check": "Assurance Journey follows a real linked Notion case",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Integration Studio shows provenance and mapping register",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "AT-18 export has disclosure, as-of and source",
+  "pass": true,
+  "detail": "{'source': 'Notion snapshot (read-only)', 'asOf': '2026-12-16T15:30:43.255Z'}"
+ },
+ {
+  "check": "AT-01 Demo Mode works and is labelled",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Demo residual missing shows Not established (AT-06)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Demo mode no errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "Connected without API shows error, no records",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "AT-02 Connected Mode loads live records (viewer)",
+  "pass": true,
+  "detail": "CONNECTED"
+ },
+ {
+  "check": "AT-16 viewer has no edit button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "AT-08 editor change saved to Notion and read back",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "AT-11 via UI: closure without passing retest rejected by backend",
+  "pass": true,
+  "detail": "A passing retest is required to close a finding; Closure evidence is required to close a finding; A closure reviewer is required"
+ },
+ {
+  "check": "Connected mode no console errors",
+  "pass": true,
+  "detail": "['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']"
+ },
+ {
+  "check": "AT-19 mobile renders, no horizontal page overflow, no errors",
+  "pass": true,
+  "detail": "{'overflow': False, 'errors': []}"
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "aetherchain-grc-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fictional AetherChain Labs GRC API: Cloudflare Worker between the HTML frontend and Notion",
+  "scripts": {
+    "test": "node --test test/api.test.js",
+    "check-mapping": "node check-mapping.mjs",
+    "new-key": "node scripts/new-key.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}
