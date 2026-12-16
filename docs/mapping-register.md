@@ -6,19 +6,19 @@
 
 | HTML module | Notion source | Classification | Approach | Rows |
 |---|---|---|---|---|
-| Risk Intelligence | Enterprise Risk Register | Mapped | Read, controlled update | 6 |
-| Remediation Sprints | Risk Treatment Actions | Mapped | Read, controlled update | 7 |
+| Risk Intelligence | Enterprise Risk Register | Mapped | Read, controlled update | 10 |
+| Remediation Sprints | Risk Treatment Actions | Mapped | Read, controlled update | 10 |
 | Control Assurance | Security Control Register | Mapped | Read, controlled update | 38 |
 | Control Testing | Control Tests | Mapped | Read, test workflow | 11 |
 | Evidence Vault | Evidence Register | Mapped | Read, evidence workflow | 14 |
-| Findings | Findings | Mapped | Read, lifecycle workflow | 6 |
+| Findings | Findings | Mapped | Read, lifecycle workflow | 7 |
 | Audit Workbench | Audit Plan | Mapped | Read, audit workflow | 5 |
 | Framework Mapping | Framework Requirements | Mapped | Read, review workflow | 51 |
 | Policies | Policies & Procedures | Mapped | Read, controlled update | 5 |
 | Exceptions | Exceptions | Mapped | Read, approval-gated workflow | 3 |
 | Third-Party Risk | Vendors | Mapped | Read, controlled update | 3 |
 | Assets & Data | Assets & Data | Mapped | Read, controlled update | 7 |
-| Incidents | Security Incidents | Mapped | Read, controlled update | 1 |
+| Incidents | Security Incidents | Mapped | Read, controlled update | 2 |
 | Continuity & DR | Business Processes & BIA | Mapped | Read, controlled update | 2 |
 | Continuity & DR (exercises) | Recovery Exercises | Mapped | Read-only, shown inside Continuity & DR | 1 |
 | Privacy | Data Processing Inventory | Mapped | Read, controlled update | 3 |
@@ -66,6 +66,9 @@ Formula and rollup properties are read-only. "Writable" lists the fields an Edit
 | review | Review Date | date | yes |
 | target | Target Date | date | yes |
 | dataQuality | Data Quality Flags | formula (formula: text) | no |
+| previousScore | Previous Inherent Score | number | no |
+| previousAssessed | Previous Assessment Date | date | no |
+| movementRationale | Movement Rationale | text | no |
 | controls | Linked Controls | relation → Security Control Register | no |
 | actions | Treatment Actions | relation → Risk Treatment Actions | no |
 | findings | Linked Findings | relation → Findings | no |

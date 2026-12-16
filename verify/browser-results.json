@@ -12,7 +12,7 @@
  {
   "check": "About figures come from Notion data",
   "pass": true,
-  "detail": "['6', '38', '51', '534']"
+  "detail": "['10', '38', '51', '577']"
  },
  {
   "check": "About links to the source repository",
@@ -28,6 +28,11 @@
   "check": "Command Center figures from Notion (critical, overdue, failed, expired)",
   "pass": true,
   "detail": "['1', '2', '2', '1']"
+ },
+ {
+  "check": "Risk movement uses the dated Notion assessment history",
+  "pass": true,
+  "detail": "What changed?\n\nEach risk is compared with its previous dated assessment in Notion. New risks have no baseline and are not counted as unchanged.\n\n2 increasing since the last assessment\n\nR-002 8 \u2192 12; R"
  },
  {
   "check": "All 23 modules render without errors (snapshot)",
@@ -50,14 +55,14 @@
   "detail": ""
  },
  {
-  "check": "Risk register shows 6 Notion risks",
+  "check": "Risk register shows 10 Notion risks",
   "pass": true,
-  "detail": "6"
+  "detail": "10"
  },
  {
   "check": "Residual scores shown from both inputs; trends Unavailable",
   "pass": true,
-  "detail": "R-001 \u00b7 Compromise of production signing key\tVP Engineering\tCritical 20\tUnavailable\tHigh 15\tMitigate\tReview\nR-002 \u00b7 Late"
+  "detail": "R-001 \u00b7 Compromise of production signing key\tVP Engineering\tCritical 20\t0\tHigh 15\tMitigate\tReview\nR-002 \u00b7 Late offboardi"
  },
  {
   "check": "Risk detail lists Notion relations",
@@ -80,7 +85,7 @@
   "detail": ""
  },
  {
-  "check": "Every one of the 199 Notion records opens with its data",
+  "check": "Every one of the 208 Notion records opens with its data",
   "pass": true,
   "detail": "[]"
  },
@@ -117,7 +122,7 @@
  {
   "check": "Remediation board uses Notion statuses",
   "pass": true,
-  "detail": "Not started | 3 | Calculated from records | In progress | 1 | Calculated from records | Blocked | 1 | Calculated from records | Awaiting validation | 1 | Calcul"
+  "detail": "Not started | 5 | Calculated from records | In progress | 2 | Calculated from records | Blocked | 1 | Calculated from records | Awaiting validation | 1 | Calcul"
  },
  {
   "check": "Assurance Journey follows a real linked Notion case",
@@ -132,7 +137,7 @@
  {
   "check": "AT-18 export has disclosure, as-of and source",
   "pass": true,
-  "detail": "{'source': 'Notion snapshot (read-only)', 'asOf': '2026-12-16T15:30:43.255Z'}"
+  "detail": "{'source': 'Notion snapshot (read-only)', 'asOf': '2026-12-16T17:04:18.436Z'}"
  },
  {
   "check": "AT-01 Demo Mode works and is labelled",

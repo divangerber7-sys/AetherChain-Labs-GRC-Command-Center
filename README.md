@@ -21,8 +21,8 @@ The HTML application is now the primary screen. Notion stays the authoritative r
 | Phase 0 inventory and snapshot | `phase0/schema-inventory.json`, `phase0/notion-snapshot.json` | Taken from the live workspace |
 | Full Notion export (every property, record page content, 21 documentation pages) | `data/notion-full.json` | Exported 16 Dec 2026; no Notion IDs |
 | Mapping register (Gate 1) | `docs/mapping-register.md` | Generated from code |
-| Reconciliation report (Gate 2) | `docs/reconciliation-report.md` | 178 records, 534 relations, 0 mismatches |
-| Test evidence | `verify/*.png`, `verify/browser-results.json` | 21 API tests and 37 browser checks pass |
+| Reconciliation report (Gate 2) | `docs/reconciliation-report.md` | 187 records, 577 relations, 0 mismatches |
+| Test evidence | `verify/*.png`, `verify/browser-results.json` | 21 API tests and 38 browser checks pass |
 
 ### Click anything, see everything
 
@@ -31,7 +31,8 @@ Every record ID on every screen is a link. Selecting one opens a side panel with
 - Command Center figures, chart bars and status tiles open the exact records behind the number.
 - "Requires attention" items open the specific risk, action, test or evidence record.
 - The **Documentation library** (second item in the navigation) holds all 21 Notion pages, including Start Here, Risk Methodology & Appetite, the AUD-001 Simulated IAM Audit Report, the SOC 2 Readiness system description, Acceptance Scenarios and the persona views, plus the known issues and change log.
-- All 199 records were checked to open with their data. Fictional / simulated labels appear on every record and page.
+- Risk movement is shown from a dated earlier assessment (15 Sep 2026) held in Notion: 2 risks up, 1 down, 3 unchanged, and 4 new risks shown as having no baseline rather than counted as unchanged.
+- All 208 records were checked to open with their data. Fictional / simulated labels appear on every record and page.
 
 ### Three data modes (switch in the sidebar or in Integration Studio)
 

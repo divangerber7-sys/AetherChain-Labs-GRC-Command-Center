@@ -28,6 +28,13 @@ export function dashboardMetrics(data, asOfDate) {
       'Pass / (Pass + Fail + Partial). Not Tested and Not Applicable excluded and reported separately', 'Control Tests', ids(completed)),
     openFindingsBySeverity: metric(bySev, 'Findings not Closed (Validated) or Risk accepted, grouped by severity', 'Findings', ids(openFindings)),
     actionsByStatus: metric(byStatus, 'Treatment actions grouped by exact Notion status; planned work is never counted as complete', 'Risk Treatment Actions', ids(data.actions)),
-    riskTrend: metric(null, 'Unavailable: Notion holds no dated assessment history yet, so no trend is calculated (rule 7)', 'Enterprise Risk Register', [])
+    riskTrend: (() => {
+      const cmp = risks.filter(r => Number.isFinite(r.fields.previousScore) && r.fields.previousAssessed && Number.isFinite(r.fields.likelihood * r.fields.impact));
+      if (!cmp.length) return metric(null, 'Unavailable: Notion holds no dated assessment history yet, so no trend is calculated (rule 7)', 'Enterprise Risk Register', []);
+      const now = (r) => r.fields.likelihood * r.fields.impact;
+      const up = cmp.filter(r => now(r) > r.fields.previousScore), down = cmp.filter(r => now(r) < r.fields.previousScore);
+      const value = { increasing: ids(up), decreasing: ids(down), unchanged: ids(cmp.filter(r => now(r) === r.fields.previousScore)), noBaseline: ids(risks.filter(r => !cmp.includes(r))) };
+      return metric(value, 'Inherent score now compared with Previous Inherent Score from the dated earlier assessment. Risks without a dated baseline are listed, not counted as unchanged', 'Enterprise Risk Register', ids(cmp));
+    })()
   };
 }

@@ -155,7 +155,7 @@ test('Writes disabled by feature flag', async () => {
 test('Create risk: validated, unique and read back', async () => {
   const dup = await call('POST', '/api/records/risks', { role: 'editor', body: { record: { id: 'R-001', name: 'dup' } } });
   assert.equal(dup.status, 409);
-  const ok = await call('POST', '/api/records/risks', { role: 'editor', body: { record: { id: 'R-007', name: 'TEST fictional risk', owner: 'GRC Manager', likelihood: 2, impact: 3, treatment: 'Mitigate' } } });
+  const ok = await call('POST', '/api/records/risks', { role: 'editor', body: { record: { id: 'R-099', name: 'TEST fictional risk', owner: 'GRC Manager', likelihood: 2, impact: 3, treatment: 'Mitigate' } } });
   assert.equal(ok.status, 201, JSON.stringify(ok.body));
   assert.equal(ok.body.record.computed.inherentScore, 6);
 });
@@ -167,7 +167,9 @@ test('Dashboard metrics are traceable to records', async () => {
   assert.deepEqual(r.body.overdueActions.records.sort(), ['ACT-002', 'ACT-004']);
   assert.deepEqual(r.body.failedTests.records.sort(), ['TST-002', 'TST-007']);
   assert.equal(r.body.testPassRate.value, Math.round(100 * 8 / 11));
-  assert.equal(r.body.riskTrend.value, null);
+  assert.deepEqual(r.body.riskTrend.value.increasing.sort(), ['R-002', 'R-005']);
+  assert.deepEqual(r.body.riskTrend.value.decreasing, ['R-004']);
+  assert.deepEqual(r.body.riskTrend.value.noBaseline.sort().filter(x => x !== 'R-099'), ['R-007', 'R-008', 'R-009', 'R-010']);
   for (const m of Object.values(r.body)) if (m && typeof m === 'object') { assert.ok(m.definition); assert.ok(m.source); }
 });
 

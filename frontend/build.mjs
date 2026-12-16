@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 
 const base = fs.readFileSync(new URL('./AetherChain_Labs_v1_Final_Clean.html', import.meta.url), 'utf8');
 const adapter = fs.readFileSync(new URL('./adapter.js', import.meta.url), 'utf8');
-const snapshot = fs.readFileSync(new URL('../phase0/notion-snapshot.json', import.meta.url), 'utf8').trim();
+const snapshot = JSON.stringify(JSON.parse(fs.readFileSync(new URL('../phase0/notion-snapshot.json', import.meta.url), 'utf8')));
 // Full Notion export (all properties, record page content, documentation pages). Fictional data, no Notion IDs.
 const fullRaw = JSON.parse(fs.readFileSync(new URL('../data/notion-full.json', import.meta.url), 'utf8'));
 const full = JSON.stringify(fullRaw, (k, v) => typeof v === 'string' ? v.replace(/\s*\u2013\s*/g, ' to ').replace(/\s*\u2014\s*/g, ', ') : v);
@@ -50,9 +50,9 @@ rep("overdue=d.actions.filter(a=>due(a.due)&&a.status!=='Closed')", "overdue=d.a
 rep("expired=d.evidence.filter(e=>due(e.expires)&&e.status!=='Accepted')", "expired=d.evidence.filter(e=>e.status==='Expired'||(due(e.expires)&&!isAccepted(e.status)))", 'expired evidence');
 rep("'Executive priorities, changes and exceptions are derived from the fictional records in this browser. No decorative compliance percentages.'", 'SRC_DESC()', 'hero source text');
 rep('<p class="muted">${priorities.length} exception signals from local records</p>', '<p class="muted">${priorities.length} exception signals from ${MODE===\'demo\'?\'local\':\'Notion\'} records</p>', 'priorities source');
-rep('<p class="muted">Synthetic prior scores and local edit history are distinguished.</p>', '<p class="muted">${MODE===\'demo\'?\'Synthetic prior scores and local edit history are distinguished.\':\'Risk trends stay Unavailable until dated assessment history exists in Notion.\'}</p>', 'what changed note');
-rep('${rising.length} increasing risk(s)', "${MODE==='demo'?rising.length+' increasing risk(s)':'Risk movement'}", 'rising label');
-rep("'No upward movement in comparable records'", "(MODE==='demo'?'No upward movement in comparable records':'Unavailable: no dated assessment history yet')", 'rising empty');
+rep('<p class="muted">Synthetic prior scores and local edit history are distinguished.</p>', '<p class="muted">${MODE===\'demo\'?\'Synthetic prior scores and local edit history are distinguished.\':HIST()?\'Each risk is compared with its previous dated assessment in Notion. New risks have no baseline and are not counted as unchanged.\':\'Risk trends stay Unavailable until dated assessment history exists in Notion.\'}</p>', 'what changed note');
+rep('${rising.length} increasing risk(s)', "${MODE==='demo'?rising.length+' increasing risk(s)':HIST()?rising.length+' increasing since the last assessment':'Risk movement'}", 'rising label');
+rep("'No upward movement in comparable records'", "(MODE==='demo'?'No upward movement in comparable records':HIST()?'No upward movement since the last assessment':'Unavailable: no dated assessment history yet')", 'rising empty');
 rep("${rowchart('Remediation progress',[['Closed',d.actions.filter(x=>x.status==='Closed').length,'#6ce2ad'],['In progress',d.actions.filter(x=>x.status==='In progress').length,'#8199ff'],['Planned',d.actions.filter(x=>x.status==='Planned').length,'#ffd07b'],['Blocked',d.actions.filter(x=>x.status==='Blocked').length,'#ff7893']])}",
   "${rowchart('Remediation progress',groupsFor('actions').map((g,i)=>[g,d.actions.filter(x=>x.status===g).length,PAL[i%PAL.length]]))}", 'remediation chart');
 rep("['Not tested',d.tests.filter(x=>x.outcome==='Not tested').length,'#8199ff']", "['Not tested',d.tests.filter(x=>isNotTested(x.outcome)).length,'#8199ff']", 'not tested');

@@ -14,7 +14,7 @@ with sync_playwright() as p:
     pg.goto(URL); pg.wait_for_timeout(600)
     badge=pg.inner_text('#modeBadge'); check('Snapshot is default mode', 'SNAPSHOT' in badge, badge)
     ab=pg.inner_text('#content'); check('About this project is the first screen', pg.inner_text('#heading')=='About this project' and 'PORTFOLIO PROJECT BY DIVAN GERBER' in ab and 'Divan Gerber' in ab, pg.inner_text('#heading'))
-    st=[s.inner_text() for s in pg.query_selector_all('.stat strong')]; check('About figures come from Notion data', st[:3]==['6','38','51'] and int(st[3])>=500, st)
+    st=[s.inner_text() for s in pg.query_selector_all('.stat strong')]; check('About figures come from Notion data', st[:3]==['10','38','51'] and int(st[3])>=550, st)
     check('About links to the source repository', pg.get_attribute('a[href*="github.com/divangerber7-sys"]','target')=='_blank')
     pg.screenshot(path='verify/00-about.png', full_page=True)
     pg.click('[data-jump="tests"][data-id="TST-002"]'); pg.wait_for_timeout(150)
@@ -24,6 +24,7 @@ with sync_playwright() as p:
     stats=[s.inner_text() for s in pg.query_selector_all('.stat strong')]
     check('Command Center figures from Notion (critical, overdue, failed, expired)', stats[:4]==['1','2','2','1'], stats)
     pg.screenshot(path='verify/01-command-center-snapshot.png', full_page=False)
+    c=pg.inner_text('#content'); check('Risk movement uses the dated Notion assessment history', '2 increasing since the last assessment' in c and 'R-002 8 → 12' in c and 'R-005 12 → 15' in c, c[c.find('What changed'):][:200])
     mods=[m for m in pg.eval_on_selector_all('[data-nav]','els=>els.map(e=>e.dataset.nav)')]
     for m in mods:
         pg.click(f'[data-nav="{m}"]'); pg.wait_for_timeout(120)
@@ -34,7 +35,7 @@ with sync_playwright() as p:
     # Risk view
     pg.click('[data-nav="risks"]'); pg.wait_for_timeout(150)
     rows=pg.query_selector_all('tbody tr'); txt=pg.inner_text('tbody')
-    check('Risk register shows 6 Notion risks', len(rows)==6, len(rows))
+    check('Risk register shows 10 Notion risks', len(rows)==10, len(rows))
     check('Residual scores shown from both inputs; trends Unavailable', 'Unavailable' in txt and 'High' in txt and 'Not established' not in txt, txt[:120])
     pg.screenshot(path='verify/02-risk-intelligence.png')
     # detail and relation jump
@@ -48,7 +49,7 @@ with sync_playwright() as p:
     pg.click('#dwClose')
     # Drill-down everywhere: every record opens, IDs in text are links, metrics and documents open
     allids=pg.evaluate("Object.keys(FX().rec)"); bad=[i for i in allids if not pg.evaluate("id=>{if(!openRec(id))return false;const t=document.getElementById('dwBody').textContent;return t.includes(id)&&t.includes('Fictional')&&!t.includes('undefined')}", i)]
-    check('Every one of the 199 Notion records opens with its data', len(allids)==199 and not bad, bad[:5]); pg.evaluate("closeDrawer()")
+    check('Every one of the 208 Notion records opens with its data', len(allids)==208 and not bad, bad[:5]); pg.evaluate("closeDrawer()")
     pg.click('[data-nav="evidence"]'); pg.wait_for_timeout(150); pg.click('#content .reflink:text-is("SIM-EV-007")'); pg.wait_for_timeout(150)
     d=pg.inner_text('#dwBody'); check('Evidence opens with what it demonstrates, limits and linked tests', 'WHAT IT DEMONSTRATES' in d.upper() and 'TST-002' in d, d[:80]); pg.click('#dwClose')
     pg.click('[data-nav="dashboard"]'); pg.wait_for_timeout(150); nm=pg.locator('#content [data-metric]').count()

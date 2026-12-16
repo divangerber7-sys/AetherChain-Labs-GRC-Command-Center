@@ -19,7 +19,8 @@ export const MODULES = {
       treatment: 'Risk Treatment', treatmentStatus: 'Treatment Status', treatmentRationale: 'Treatment Rationale',
       residualRationale: 'Residual Rationale', status: 'Risk Status', approval: 'Risk Approval',
       approver: 'Simulated Approver', acceptanceExpiry: 'Acceptance Expiry', escalation: 'Escalation Reference',
-      review: 'Review Date', target: 'Target Date', dataQuality: 'Data Quality Flags'
+      review: 'Review Date', target: 'Target Date', dataQuality: 'Data Quality Flags',
+      previousScore: 'Previous Inherent Score', previousAssessed: 'Previous Assessment Date', movementRationale: 'Movement Rationale'
     },
     relations: { controls: ['Linked Controls', 'controls'], actions: ['Treatment Actions', 'actions'], findings: ['Linked Findings', 'findings'] },
     writable: ['name', 'owner', 'likelihood', 'impact', 'residualLikelihood', 'residualImpact', 'treatment', 'treatmentStatus',
