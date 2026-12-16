@@ -1,7 +1,7 @@
 {
  "meta": {
-  "source": "AetherChain Labs | GRC Command Center (Notion)",
-  "exportedAt": "2026-12-16T16:16:04.393Z",
+  "source": "AetherChain Labs GRC Command Center (Notion)",
+  "exportedAt": "2026-12-16T17:01:25.017Z",
   "note": "FICTIONAL / SIMULATED training data. Notion page IDs removed."
  },
  "databases": {
@@ -14,8 +14,11 @@
     "Risk Treatment",
     "Asset / Process",
     "Target Date",
+    "Movement Rationale",
     "Risk Owner",
     "Residual Impact",
+    "Previous Assessment Date",
+    "Previous Inherent Score",
     "Risk Status",
     "Risk Category",
     "Threat",
@@ -48,8 +51,11 @@
     "Risk Treatment": "select",
     "Asset / Process": "text",
     "Target Date": "date",
+    "Movement Rationale": "text",
     "Risk Owner": "text",
     "Residual Impact": "number",
+    "Previous Assessment Date": "date",
+    "Previous Inherent Score": "number",
     "Risk Status": "status",
     "Risk Category": "select",
     "Threat": "text",
@@ -84,8 +90,11 @@
       "Risk Treatment": "Mitigate",
       "Asset / Process": "AetherBridge",
       "Target Date": "2027-01-31",
+      "Movement Rationale": "Unchanged since the Q3 2026 assessment on 15 Sep 2026 (L4 × I5). The signing key stays reachable from CI runners until ACT-001 completes.",
       "Risk Owner": "VP Engineering",
       "Residual Impact": 5,
+      "Previous Assessment Date": "2026-09-15",
+      "Previous Inherent Score": 20,
       "Risk Status": "Open",
       "Risk Category": "Cyber",
       "Threat": "External attacker or malicious insider obtains the production code-signing key",
@@ -130,8 +139,11 @@
       "Risk Treatment": "Mitigate",
       "Asset / Process": "Identity lifecycle",
       "Target Date": "2027-01-31",
+      "Movement Rationale": "Raised from 8 (L2 × I4) to 12 (L3 × I4) on 16 Dec 2026: three more SaaS apps were adopted outside SSO, and TST-002 found 2 of 10 leavers with late removal (FND-001).",
       "Risk Owner": "Head of IT",
       "Residual Impact": 4,
+      "Previous Assessment Date": "2026-09-15",
+      "Previous Inherent Score": 8,
       "Risk Status": "Open",
       "Risk Category": "Operational",
       "Threat": "Former employee or contractor keeps SaaS access after leaving",
@@ -175,8 +187,11 @@
       "Risk Treatment": "Mitigate",
       "Asset / Process": "AetherCore",
       "Target Date": "2027-02-15",
+      "Movement Rationale": "Unchanged since the Q3 2026 assessment on 15 Sep 2026 (L3 × I5).",
       "Risk Owner": "VP Engineering",
       "Residual Impact": 5,
+      "Previous Assessment Date": "2026-09-15",
+      "Previous Inherent Score": 15,
       "Risk Status": "Open",
       "Risk Category": "Cyber",
       "Threat": "Malicious or compromised open-source package enters the AetherCore build",
@@ -218,8 +233,11 @@
       "Risk Treatment": "Mitigate",
       "Asset / Process": "AWS production",
       "Target Date": "2027-02-28",
+      "Movement Rationale": "Lowered from 20 (L4 × I5) to 15 (L3 × I5) on 16 Dec 2026: production moved to a multi-zone design in November 2026 (simulated), which makes a full outage less likely before any recovery control is considered.",
       "Risk Owner": "Head of Operations",
       "Residual Impact": 5,
+      "Previous Assessment Date": "2026-09-15",
+      "Previous Inherent Score": 20,
       "Risk Status": "Open",
       "Risk Category": "Resilience",
       "Threat": "Backup restore fails during a production outage",
@@ -254,6 +272,151 @@
     },
     {
      "p": {
+      "Risk Description": "New licensing rules for crypto-asset service providers delay entry to a target market",
+      "Impact": 3,
+      "Residual Likelihood": 3,
+      "Risk Approval": "Approved (Simulated)",
+      "Risk Treatment": "Accept",
+      "Asset / Process": "Market expansion (fictional EU launch)",
+      "Movement Rationale": "New risk added on 16 Dec 2026. No earlier assessment exists.",
+      "Risk Owner": "Legal Counsel",
+      "Residual Impact": 3,
+      "Risk Status": "Open",
+      "Risk Category": "Compliance",
+      "Threat": "Regulatory change",
+      "Vulnerability": "The licence application depends on rules that are not yet final",
+      "Residual Rationale": "No reduction claimed; residual equals inherent.",
+      "Treatment Rationale": "Accept (Moderate, within tolerance): the launch date is flexible. Compensating controls: a quarterly regulatory horizon scan by Legal Counsel and Risk Committee review (CTL-002). Review triggers: a published rule change, a regulator consultation or a change in launch scope. Accepted by the risk owner for 6 months under the acceptance authority in Risk Methodology & Appetite.",
+      "Treatment Status": "N/A",
+      "Review Date": "2027-03-16",
+      "Acceptance Expiry": "2027-06-16",
+      "Simulated Approver": "Legal Counsel (risk owner, fictional), 16 Dec 2026",
+      "Linked Controls": [
+       "CTL-002"
+      ],
+      "No Action Reason": "Accepted within tolerance; monitoring only.",
+      "Likelihood": 3,
+      "Risk ID": "R-010"
+     }
+    },
+    {
+     "p": {
+      "Risk Description": "Misuse of privileged production access by an insider",
+      "Impact": 5,
+      "Residual Likelihood": 2,
+      "Risk Approval": "Approved (Simulated)",
+      "Risk Treatment": "Mitigate",
+      "Asset / Process": "Production admin roles",
+      "Target Date": "2027-04-30",
+      "Movement Rationale": "New risk added on 16 Dec 2026 following AUD-001. No earlier assessment exists.",
+      "Risk Owner": "Head of IT",
+      "Residual Impact": 4,
+      "Risk Status": "Open",
+      "Risk Category": "Cyber",
+      "Threat": "Deliberate misuse of standing admin rights",
+      "Vulnerability": "Some production admin rights are standing rather than time-limited",
+      "Residual Rationale": "Residual impact 5→4 assumes the quarterly privileged access review (CTL-006), service account review (CTL-008) and alerting on admin actions (CTL-018) limit how long misuse goes unnoticed. The review controls were in scope of AUD-001 (simulated).",
+      "Treatment Rationale": "Mitigate: replace standing admin rights with just-in-time elevation (ACT-010).",
+      "Treatment Status": "In progress",
+      "Review Date": "2027-02-15",
+      "Simulated Approver": "Risk Committee (fictional), 16 Dec 2026",
+      "Treatment Actions": [
+       "ACT-010"
+      ],
+      "Linked Controls": [
+       "CTL-006",
+       "CTL-008",
+       "CTL-018"
+      ],
+      "Assets": [
+       "AST-003"
+      ],
+      "Likelihood": 2,
+      "Risk ID": "R-009"
+     }
+    },
+    {
+     "p": {
+      "Risk Description": "Cloud misconfiguration exposes customer data in AWS",
+      "Impact": 5,
+      "Residual Likelihood": 2,
+      "Risk Approval": "Approved (Simulated)",
+      "Risk Treatment": "Mitigate",
+      "Asset / Process": "AWS production account",
+      "Target Date": "2027-03-31",
+      "Movement Rationale": "New risk added on 16 Dec 2026 during the Q4 cloud review. No earlier assessment exists.",
+      "Risk Owner": "VP Engineering",
+      "Residual Impact": 5,
+      "Risk Status": "Open",
+      "Risk Category": "Cyber",
+      "Threat": "Accidental public exposure or overly broad network rules",
+      "Vulnerability": "Changes made outside Terraform are only found by the monthly drift review",
+      "Residual Rationale": "Residual likelihood 3→2 assumes the drift review (CTL-014) and encryption baselines (CTL-028) operate as designed. Both are implemented but not yet tested this period.",
+      "Treatment Rationale": "Mitigate: add automated guardrails that block public storage and open admin ports (ACT-009).",
+      "Treatment Status": "Not started",
+      "Review Date": "2027-02-15",
+      "Simulated Approver": "Risk Committee (fictional), 16 Dec 2026",
+      "Treatment Actions": [
+       "ACT-009"
+      ],
+      "Linked Controls": [
+       "CTL-014",
+       "CTL-028",
+       "CTL-011"
+      ],
+      "Assets": [
+       "AST-003",
+       "AST-005"
+      ],
+      "Likelihood": 3,
+      "Risk ID": "R-008"
+     }
+    },
+    {
+     "p": {
+      "Risk Description": "Phishing-led takeover of staff SaaS and helpdesk accounts",
+      "Impact": 4,
+      "Residual Likelihood": 3,
+      "Risk Approval": "Approved (Simulated)",
+      "Risk Treatment": "Mitigate",
+      "Asset / Process": "Workforce identity (SSO and helpdesk)",
+      "Target Date": "2027-02-28",
+      "Movement Rationale": "New risk raised on 2 Dec 2026 after INC-002. No earlier assessment exists, so no movement is shown.",
+      "Risk Owner": "Head of Security",
+      "Residual Impact": 4,
+      "Risk Status": "Open",
+      "Risk Category": "Cyber",
+      "Threat": "Credential phishing and session-token theft",
+      "Vulnerability": "The helpdesk SaaS and some admin consoles still accept push or SMS MFA",
+      "Residual Rationale": "Residual likelihood 4→3 assumes phishing-resistant MFA on all SaaS and helpdesk logins (CTL-007) and quarterly phishing simulations (CTL-003). Not yet demonstrated: MFA evidence SIM-EV-006 has expired, so the reduction is planned, not tested.",
+      "Treatment Rationale": "Mitigate: extend phishing-resistant MFA to helpdesk and SaaS admins (ACT-008) and add session-token revocation to the incident runbook.",
+      "Treatment Status": "In progress",
+      "Review Date": "2027-01-31",
+      "Simulated Approver": "Risk Committee (fictional), 16 Dec 2026",
+      "Treatment Actions": [
+       "ACT-008"
+      ],
+      "Linked Controls": [
+       "CTL-007",
+       "CTL-003",
+       "CTL-018"
+      ],
+      "Linked Findings": [
+       "FND-004",
+       "FND-007"
+      ],
+      "Assets": [
+       "AST-004"
+      ],
+      "Incidents": [
+       "INC-002"
+      ],
+      "Likelihood": 4,
+      "Risk ID": "R-007"
+     }
+    },
+    {
+     "p": {
       "Risk Description": "Customer KYC data kept beyond the retention period",
       "Impact": 4,
       "Residual Likelihood": 2,
@@ -261,8 +424,11 @@
       "Risk Treatment": "Mitigate",
       "Asset / Process": "KYC data store (fictional)",
       "Target Date": "2027-03-31",
+      "Movement Rationale": "Unchanged since the Q3 2026 assessment on 15 Sep 2026 (L3 × I4).",
       "Risk Owner": "Legal Counsel",
       "Residual Impact": 4,
+      "Previous Assessment Date": "2026-09-15",
+      "Previous Inherent Score": 12,
       "Risk Status": "Open",
       "Risk Category": "Compliance",
       "Threat": "Regulatory or breach exposure from excess personal data",
@@ -298,8 +464,11 @@
       "Risk Treatment": "Mitigate",
       "Asset / Process": "Custody provider (fictional: VaultNorth)",
       "Target Date": "2027-02-28",
+      "Movement Rationale": "Raised from 12 (L3 × I4) to 15 (L3 × I5) on 16 Dec 2026: a larger share of customer assets is now held with VaultNorth (fictional), so a provider failure would have a bigger impact.",
       "Risk Owner": "Head of Operations",
       "Residual Impact": 5,
+      "Previous Assessment Date": "2026-09-15",
+      "Previous Inherent Score": 12,
       "Risk Status": "Open",
       "Risk Category": "Third-party",
       "Threat": "Vendor control failure exposes customer key material",
@@ -371,6 +540,64 @@
     "Action ID": "title"
    },
    "rows": [
+    {
+     "p": {
+      "Title": "Add guardrails that block public storage and open admin ports in AWS",
+      "Related Risk": [
+       "R-008"
+      ],
+      "Related Control": [
+       "CTL-014"
+      ],
+      "Owner": "VP Engineering",
+      "Priority": "High",
+      "Due Date": "2027-03-15",
+      "Status": "Not started",
+      "Planned Response": "Deploy organisation-wide policies that deny public buckets and admin ports open to the internet, with alerts on any exception.",
+      "Validation Method": "Attempt a blocked change in a test account and record the denial (simulated).",
+      "Action ID": "ACT-009"
+     }
+    },
+    {
+     "p": {
+      "Title": "Extend phishing-resistant MFA to helpdesk and SaaS admin logins",
+      "Related Risk": [
+       "R-007"
+      ],
+      "Related Control": [
+       "CTL-007"
+      ],
+      "Owner": "Head of IT",
+      "Priority": "High",
+      "Due Date": "2027-02-15",
+      "Status": "In progress",
+      "Planned Response": "Enrol helpdesk and SaaS admin accounts on hardware keys and remove push and SMS fallback.",
+      "Dependencies": "Helpdesk vendor SSO add-on (budget approved, simulated).",
+      "Validation Method": "Retest CTL-007 with a fresh MFA enforcement export, replacing expired SIM-EV-006.",
+      "Related Findings": [
+       "FND-007"
+      ],
+      "Action ID": "ACT-008"
+     }
+    },
+    {
+     "p": {
+      "Title": "Introduce just-in-time elevation for production admin roles",
+      "Related Risk": [
+       "R-009"
+      ],
+      "Related Control": [
+       "CTL-006"
+      ],
+      "Owner": "Head of IT",
+      "Priority": "Medium",
+      "Due Date": "2027-04-15",
+      "Status": "Not started",
+      "Planned Response": "Replace standing admin rights with time-limited, approved elevation and send every elevation to the SIEM.",
+      "Validation Method": "Sample 10 elevations and confirm approval and expiry were recorded.",
+      "Action ID": "ACT-010"
+     }
+    },
     {
      "p": {
       "Title": "Add annual assurance and right-to-audit clauses to VaultNorth contract at renewal",
@@ -1533,6 +1760,35 @@
    "rows": [
     {
      "p": {
+      "Title": "Helpdesk SaaS accepts push MFA, which can be phished",
+      "Source": "Incident",
+      "Severity": "Medium",
+      "Description": "INC-002 showed that a helpdesk agent approved a push MFA prompt after a phishing email. The helpdesk SaaS does not require phishing-resistant MFA.",
+      "Root Cause": "The helpdesk SaaS was connected before the hardware-key policy and was never brought into scope of CTL-007.",
+      "Related Risk": [
+       "R-007"
+      ],
+      "Related Control": [
+       "CTL-007"
+      ],
+      "Owner": "Head of IT",
+      "Remediation Plan": "Require hardware keys for helpdesk and SaaS admin logins (ACT-008).",
+      "Due Date": "2027-02-28",
+      "Status": "In remediation",
+      "Retest Result": "Not retested",
+      "Remediation Action": [
+       "ACT-008"
+      ],
+      "Opened Date": "2026-12-05",
+      "Management Response": "Agreed. Hardware keys for helpdesk and SaaS admins by 15 Feb 2027 (ACT-008); retest of CTL-007 to follow.",
+      "Incidents": [
+       "INC-002"
+      ],
+      "Finding ID": "FND-007"
+     }
+    },
+    {
+     "p": {
       "Title": "Unowned, dormant service accounts",
       "Source": "Internal audit (simulated)",
       "Severity": "Medium",
@@ -1575,7 +1831,8 @@
       "Description": "Tabletop INC-001 showed a phished OTP could reach CI admin and the signing path (simulated).",
       "Root Cause": "CI admin role allowed OTP-based MFA; signing key reachable from CI runner.",
       "Related Risk": [
-       "R-001"
+       "R-001",
+       "R-007"
       ],
       "Related Control": [
        "CTL-007"
@@ -3215,6 +3472,9 @@
        "PR.DS-01",
        "A.8.24"
       ],
+      "Linked Risks": [
+       "R-008"
+      ],
       "Evidence specification": "Evidence: dated encryption settings record; population and reviewer",
       "Assets": [
        "AST-005"
@@ -3610,6 +3870,10 @@
        "A.8.16",
        "CC7.2"
       ],
+      "Linked Risks": [
+       "R-007",
+       "R-009"
+      ],
       "Evidence specification": "Evidence: dated log monitoring review record; population and reviewer",
       "Policies": [
        "POL-002"
@@ -3721,8 +3985,14 @@
       "Design Assessment": "Not assessed",
       "Operating Assessment": "Not tested",
       "Next Test Date": "2027-01-31",
+      "Treatment Actions": [
+       "ACT-009"
+      ],
       "Framework Requirements": [
        "CC7.1"
+      ],
+      "Linked Risks": [
+       "R-008"
       ],
       "Evidence specification": "Evidence: dated infrastructure drift review record; population and reviewer",
       "Assets": [
@@ -3809,6 +4079,9 @@
       "Framework Requirements": [
        "A.8.32",
        "CC8.1"
+      ],
+      "Linked Risks": [
+       "R-008"
       ],
       "Evidence specification": "Evidence: dated production change approvals record; population and reviewer",
       "Audits": [
@@ -3937,6 +4210,9 @@
       "Findings": [
        "FND-006"
       ],
+      "Linked Risks": [
+       "R-009"
+      ],
       "Control Tests": [
        "TST-007",
        "TST-008"
@@ -3972,13 +4248,20 @@
       "Operating Assessment": "Effective",
       "Last Test Date": "2026-12-16",
       "Next Test Date": "2027-06-30",
+      "Treatment Actions": [
+       "ACT-008"
+      ],
       "Framework Requirements": [
        "CIS 6.5",
        "A.8.5",
        "CC6.1"
       ],
       "Findings": [
-       "FND-004"
+       "FND-004",
+       "FND-007"
+      ],
+      "Linked Risks": [
+       "R-007"
       ],
       "Control Tests": [
        "TST-004"
@@ -4022,13 +4305,17 @@
       "Operating Assessment": "Effective",
       "Last Test Date": "2026-12-05",
       "Next Test Date": "2027-01-31",
+      "Treatment Actions": [
+       "ACT-010"
+      ],
       "Framework Requirements": [
        "PR.AA-05",
        "A.5.18",
        "CC6.3"
       ],
       "Linked Risks": [
-       "R-002"
+       "R-002",
+       "R-009"
       ],
       "Control Tests": [
        "TST-001",
@@ -4182,6 +4469,9 @@
        "PR.AT-01",
        "A.6.3"
       ],
+      "Linked Risks": [
+       "R-007"
+      ],
       "Control Tests": [
        "TST-011"
       ],
@@ -4211,6 +4501,9 @@
       "Framework Requirements": [
        "GV.RM-01",
        "CC3.2"
+      ],
+      "Linked Risks": [
+       "R-010"
       ],
       "Evidence specification": "Evidence: dated risk committee review record; population and reviewer",
       "SOC 2 Readiness": [
@@ -5835,7 +6128,8 @@
       "Hosting Model": "AWS",
       "Lifecycle State": "In production",
       "Related Risks": [
-       "R-006"
+       "R-006",
+       "R-008"
       ],
       "Related Controls": [
        "CTL-027",
@@ -5898,7 +6192,9 @@
       "Hosting Model": "AWS",
       "Lifecycle State": "In production",
       "Related Risks": [
-       "R-004"
+       "R-004",
+       "R-008",
+       "R-009"
       ],
       "Related Controls": [
        "CTL-020",
@@ -5922,12 +6218,16 @@
       "Hosting Model": "SaaS",
       "Lifecycle State": "In production",
       "Related Risks": [
-       "R-002"
+       "R-002",
+       "R-007"
       ],
       "Related Controls": [
        "CTL-004",
        "CTL-005",
        "CTL-007"
+      ],
+      "Incidents": [
+       "INC-002"
       ],
       "Business Processes": [
        "BP-001"
@@ -6001,6 +6301,63 @@
     "Incident ID": "title"
    },
    "rows": [
+    {
+     "p": {
+      "Title": "SIMULATED: phished helpdesk agent session used to read a support queue",
+      "Category": "Credential compromise",
+      "Severity": "SEV-3",
+      "Detected Date": "2026-12-02",
+      "Status": "Closed",
+      "Incident Owner": "Head of Security",
+      "Affected Assets": [
+       "AST-004"
+      ],
+      "Containment Decision": "T+00:40 revoke the agent's sessions, reset credentials and block the attacker IP range (decision: Head of Security).",
+      "Root Cause": "The helpdesk SaaS accepted push MFA; the agent approved a prompt after a phishing email.",
+      "Lessons Learned": "Move helpdesk logins to phishing-resistant MFA (ACT-008); add session-token revocation to the runbook; raise R-007 and FND-007.",
+      "Related Risk": [
+       "R-007"
+      ],
+      "Related Finding": [
+       "FND-007"
+      ],
+      "Incident ID": "INC-002"
+     },
+     "b": [
+      [
+       "callout",
+       "FICTIONAL / SIMULATED INCIDENT: invented for training. No real customer data was involved."
+      ],
+      [
+       "sub_header",
+       "Decision log (2 Dec 2026, simulated)"
+      ],
+      [
+       "bulleted_list",
+       "T+00:00 Identify: a staff member reports a phishing email; the SIEM shows a helpdesk login from a new country (CTL-018)."
+      ],
+      [
+       "bulleted_list",
+       "T+00:15 Triage: SEV-3 declared; scope limited to one agent account with read access to one support queue."
+      ],
+      [
+       "bulleted_list",
+       "T+00:40 Contain: sessions revoked, password reset, attacker IP range blocked."
+      ],
+      [
+       "bulleted_list",
+       "T+02:00 Eradicate: mailbox rules and MFA devices checked; no forwarding rules or new devices found."
+      ],
+      [
+       "bulleted_list",
+       "T+04:00 Recover: agent re-enrolled with a hardware key; access logs show 14 tickets viewed and no exports (simulated)."
+      ],
+      [
+       "bulleted_list",
+       "T+3 days Review: Legal Counsel confirms no notification duty (simulated assessment); R-007, FND-007 and ACT-008 raised."
+      ]
+     ]
+    },
     {
      "p": {
       "Title": "TABLETOP: phished engineer token used against signing pipeline",
