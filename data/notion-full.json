@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "AetherChain Labs GRC Command Center (Notion)",
-  "exportedAt": "2026-12-16T17:04:18.436Z",
+  "exportedAt": "2026-12-16T17:18:28.057Z",
   "note": "FICTIONAL / SIMULATED training data. Notion page IDs removed."
  },
  "databases": {
@@ -6570,6 +6570,17 @@
     "Log ID": "title"
    },
    "rows": [
+    {
+     "p": {
+      "Type": "Change log",
+      "Description": "Demo data deepened: risks R-007 to R-010 (including one accepted Moderate risk, R-010), actions ACT-008 to ACT-010, finding FND-007 and incident INC-002 added. Previous inherent scores dated 15 Sep 2026 recorded for R-001 to R-006 so risk movement can be shown. Executive Dashboard headline figures updated (version 1.1).",
+      "Test / Check": "Data Quality Flags checked on the record pages of R-007, R-008, R-009 and R-010. Relations read back on both sides for R-007, ACT-008, FND-004, FND-007, INC-002 and AST-004. Interactive Command Center checked live: 10 risks, 208 records, risk movement 2 up (R-002, R-005), 1 down (R-004).",
+      "Result": "Pass: Data Quality Flags empty on all four new risks; relations present on both sides; movement shown as expected.",
+      "Status": "Closed",
+      "Date": "2026-12-16",
+      "Log ID": "KI-014"
+     }
+    },
     {
      "p": {
       "Type": "Limitation",
