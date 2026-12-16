@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "AetherChain Labs GRC Command Center (Notion)",
-  "exportedAt": "2026-12-16T17:01:25.017Z",
+  "exportedAt": "2026-12-16T17:04:18.436Z",
   "note": "FICTIONAL / SIMULATED training data. Notion page IDs removed."
  },
  "databases": {
@@ -7056,7 +7056,7 @@
     ],
     [
      "text",
-     "As-of date: 16 December 2026 (simulated snapshot, version 1.0). The headline figures are a dated snapshot; the linked views below are live."
+     "As-of date: 16 December 2026 (simulated snapshot, version 1.1). The headline figures are a dated snapshot; the linked views below are live."
     ],
     [
      "sub_header",
@@ -7084,11 +7084,15 @@
     ],
     [
      "bulleted_list",
-     "Open risks: 6 active, all treatment plans approved (simulated). Residual: 5 High, 1 Moderate. Inherent: 1 Critical, 5 High. Overdue reviews: 0."
+     "Open risks: 10 active, all treatment plans approved (simulated). Residual: 7 High, 3 Moderate. Inherent: 1 Critical, 8 High, 1 Moderate. 1 accepted within tolerance (R-010, expires 16 Jun 2027). Overdue reviews: 0."
     ],
     [
      "bulleted_list",
-     "Treatment actions: 7 total; 1 closed with evidence (ACT-005). 2 overdue (ACT-002, ACT-004), 1 blocked (ACT-003)."
+     "Risk movement since the 15 Sep 2026 assessment: 2 up (R-002 8 to 12, R-005 12 to 15), 1 down (R-004 20 to 15), 3 unchanged, 4 new (R-007 to R-010)."
+    ],
+    [
+     "bulleted_list",
+     "Treatment actions: 10 total; 1 closed with evidence (ACT-005). 2 overdue (ACT-002, ACT-004), 1 blocked (ACT-003)."
     ],
     [
      "bulleted_list",
@@ -7104,7 +7108,11 @@
     ],
     [
      "bulleted_list",
-     "Findings: 3 open (2 High, 1 Medium); oldest 23 days (FND-004). 3 closed with a validated retest."
+     "Findings: 4 open (2 High, 2 Medium); oldest 23 days (FND-004). 3 closed with a validated retest."
+    ],
+    [
+     "bulleted_list",
+     "Incidents: 2 closed (INC-001 tabletop SEV-1; INC-002 simulated SEV-3), each with lessons learned and a follow-up finding."
     ],
     [
      "bulleted_list",
