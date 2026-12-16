@@ -85,7 +85,7 @@
   "detail": ""
  },
  {
-  "check": "Every one of the 208 Notion records opens with its data",
+  "check": "Every one of the 209 Notion records opens with its data",
   "pass": true,
   "detail": "[]"
  },
@@ -137,7 +137,7 @@
  {
   "check": "AT-18 export has disclosure, as-of and source",
   "pass": true,
-  "detail": "{'source': 'Notion snapshot (read-only)', 'asOf': '2026-12-16T17:04:18.436Z'}"
+  "detail": "{'source': 'Notion snapshot (read-only)', 'asOf': '2026-12-16T17:18:28.057Z'}"
  },
  {
   "check": "AT-01 Demo Mode works and is labelled",

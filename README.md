@@ -32,7 +32,7 @@ Every record ID on every screen is a link. Selecting one opens a side panel with
 - "Requires attention" items open the specific risk, action, test or evidence record.
 - The **Documentation library** (second item in the navigation) holds all 21 Notion pages, including Start Here, Risk Methodology & Appetite, the AUD-001 Simulated IAM Audit Report, the SOC 2 Readiness system description, Acceptance Scenarios and the persona views, plus the known issues and change log.
 - Risk movement is shown from a dated earlier assessment (15 Sep 2026) held in Notion: 2 risks up, 1 down, 3 unchanged, and 4 new risks shown as having no baseline rather than counted as unchanged.
-- All 208 records were checked to open with their data. Fictional / simulated labels appear on every record and page.
+- All 209 records were checked to open with their data. Fictional / simulated labels appear on every record and page.
 
 ### Three data modes (switch in the sidebar or in Integration Studio)
 

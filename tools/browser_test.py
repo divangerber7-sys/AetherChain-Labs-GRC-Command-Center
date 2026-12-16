@@ -49,7 +49,7 @@ with sync_playwright() as p:
     pg.click('#dwClose')
     # Drill-down everywhere: every record opens, IDs in text are links, metrics and documents open
     allids=pg.evaluate("Object.keys(FX().rec)"); bad=[i for i in allids if not pg.evaluate("id=>{if(!openRec(id))return false;const t=document.getElementById('dwBody').textContent;return t.includes(id)&&t.includes('Fictional')&&!t.includes('undefined')}", i)]
-    check('Every one of the 208 Notion records opens with its data', len(allids)==208 and not bad, bad[:5]); pg.evaluate("closeDrawer()")
+    check('Every one of the 209 Notion records opens with its data', len(allids)==209 and not bad, bad[:5]); pg.evaluate("closeDrawer()")
     pg.click('[data-nav="evidence"]'); pg.wait_for_timeout(150); pg.click('#content .reflink:text-is("SIM-EV-007")'); pg.wait_for_timeout(150)
     d=pg.inner_text('#dwBody'); check('Evidence opens with what it demonstrates, limits and linked tests', 'WHAT IT DEMONSTRATES' in d.upper() and 'TST-002' in d, d[:80]); pg.click('#dwClose')
     pg.click('[data-nav="dashboard"]'); pg.wait_for_timeout(150); nm=pg.locator('#content [data-metric]').count()

@@ -1,6 +1,6 @@
 # Reconciliation report (Gate 2)
 
-> FICTIONAL / SIMULATED records. Snapshot taken from the live Notion workspace on 2026-12-16T17:04:18.436Z.
+> FICTIONAL / SIMULATED records. Snapshot taken from the live Notion workspace on 2026-12-16T17:18:28.057Z.
 
 ## Integrity of the export
 
