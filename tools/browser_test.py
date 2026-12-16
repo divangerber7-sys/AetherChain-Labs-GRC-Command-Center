@@ -30,7 +30,7 @@ with sync_playwright() as p:
     check('All 23 modules render without errors (snapshot)', not errors and len(mods)==23, errors[:3])
     pg.click('[data-nav="vendors"]'); pg.wait_for_timeout(100); check('Module tables show extra columns', 'Criticality' in pg.inner_text('thead') and 'Next review' in pg.inner_text('thead'))
     pg.click('[data-nav="frameworks"]'); pg.wait_for_timeout(100); check('No truncated framework titles', '…' not in pg.inner_text('tbody'))
-    check('Connected option disabled until API configured', pg.evaluate("document.getElementById('optConnected').disabled") and 'after API deployment' in pg.inner_text('#optConnected'))
+    check('Connected option disabled until API configured', pg.evaluate("document.getElementById('optConnected').disabled") and 'not deployed, by design' in pg.inner_text('#optConnected'))
     # Risk view
     pg.click('[data-nav="risks"]'); pg.wait_for_timeout(150)
     rows=pg.query_selector_all('tbody tr'); txt=pg.inner_text('tbody')

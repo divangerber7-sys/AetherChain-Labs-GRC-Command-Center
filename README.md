@@ -8,14 +8,16 @@
 
 ## What this delivers
 
-The HTML application is now the primary screen. Notion stays the authoritative record store. A secure API (Cloudflare Worker) mediates every read and write, so the Notion token never reaches the browser.
+The HTML application is now the primary screen. Notion stays the authoritative record store. A secure API (Cloudflare Worker) is built and tested to mediate every read and write, so the Notion token never reaches the browser.
+
+**Read-only by design.** The public site is published as a read-only Notion snapshot. The live API is intentionally not deployed: the data is static, visitors would only ever get read access, and not running it means no Notion keys or live endpoint are exposed for a portfolio project. The code, role model, validation rules and tests are all in this repository.
 
 | Part | File | State |
 |---|---|---|
 | Frozen frontend baseline (rollback copy) | `frontend/AetherChain_Labs_v1_Final_Clean.html` | Unchanged |
 | Integrated frontend (published as `index.html`) | `frontend/AetherChain_Labs_v2_Connected.html` | Built and browser-tested; About page first |
 | Build script (61 verified, single-match patches) | `frontend/build.mjs`, `frontend/adapter.js` | Reproducible |
-| Backend API | `backend/src/*.js`, `backend/wrangler.toml` | Tested locally; not yet deployed |
+| Backend API | `backend/src/*.js`, `backend/wrangler.toml` | Built and tested; intentionally not deployed |
 | Phase 0 inventory and snapshot | `phase0/schema-inventory.json`, `phase0/notion-snapshot.json` | Taken from the live workspace |
 | Full Notion export (every property, record page content, 21 documentation pages) | `data/notion-full.json` | Exported 16 Dec 2026; no Notion IDs |
 | Mapping register (Gate 1) | `docs/mapping-register.md` | Generated from code |
@@ -56,9 +58,9 @@ AetherChain GRC API (Cloudflare Worker)
 Notion API → the 18 AetherChain databases (discovered by title at runtime)
 ```
 
-## Deploying Connected Mode (your steps)
+## Optional: deploying Connected Mode
 
-These need your accounts, so I could not do them from here.
+Not needed for the published portfolio. These steps are kept for reference, should a live connection ever be wanted.
 
 1. **Back up Notion (Gate 0).** In Notion, open *AetherChain Labs | GRC Command Center* → `•••` → Export → *Markdown & CSV*, include subpages. Keep the zip as the integration baseline.
 2. **Create the integration.** At notion.so/profile/integrations create an *internal* integration named "AetherChain GRC API". Capabilities: Read content. Add *Update content* and *Insert content* only when you enable writes. Copy the secret.
@@ -121,7 +123,7 @@ Dates use `Africa/Johannesburg`. Every API metric returns its definition, source
 | ID | Test | Result |
 |---|---|---|
 | AT-01 | Frontend without Notion: Demo Mode works and is labelled | Pass (browser) |
-| AT-02 | Connected Mode shows Notion records | Pass against the real Worker and a Notion fake built from the live snapshot. Live Notion: after deployment |
+| AT-02 | Connected Mode shows Notion records | Pass against the real Worker and a Notion fake built from the live snapshot. Live Notion: optional, not deployed by design |
 | AT-03 | Invalid or expired session shows no records | Pass (API) |
 | AT-04 | Risk and module counts reconcile | Pass (API, all 18 modules) |
 | AT-05 | Same inputs and model give identical scores | Pass (API) |
@@ -141,7 +143,7 @@ Dates use `Africa/Johannesburg`. Every API metric returns its definition, source
 | AT-19 | Mobile and desktop without clipping or errors | Pass (390 px and 1440 px) |
 | AT-20 | End-to-end assurance scenario | Pass in data: R-002 → ACT-002 → CTL-005 → TST-002 → SIM-EV-007 → FND-001, shown in Assurance Journey |
 
-**Release gate:** all critical tests pass locally. Remaining items are the live-environment runs of AT-02, AT-08 and AT-09 after you deploy (steps 4 to 7).
+**Release gate:** all critical tests pass locally. Live-environment runs of AT-02, AT-08 and AT-09 apply only if Connected Mode is ever deployed; they pass against the Worker with a Notion fake built from the live snapshot.
 
 Run the tests yourself:
 
@@ -164,4 +166,4 @@ cd ../frontend && node build.mjs
 - The API's per-isolate rate limit is a backstop; add a Cloudflare rate-limiting rule in production.
 - API keys are kept in the browser tab's session storage. Use Cloudflare Access for stronger sign-in.
 - The Assurance Journey stage progress remains a local training exercise, by design.
-- Known Issues & Change Log stays in Notion (no HTML module).
+- Known Issues & Change Log is shown read-only in the Documentation library.
