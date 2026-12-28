@@ -10,6 +10,7 @@
   - SIM-EV-013 and AUD-001: en dash replaced with "to" in Notion and snapshot
   - SOC 2 rows display the Notion Summary (own words) field because the AICPA criterion text is licensed
   - NIST CSF 2.0 rows carry the full official subcategory text (public domain) from the Notion Official Reference field
+  - ACT-002 status and R-002 treatment status set to In progress, to match FND-001 (In remediation)
 
 ## Record counts
 

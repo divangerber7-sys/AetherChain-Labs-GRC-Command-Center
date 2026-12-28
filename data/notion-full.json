@@ -150,7 +150,7 @@
       "Vulnerability": "Manual offboarding checklist; not all SaaS apps are behind SSO (simulated)",
       "Residual Rationale": "16 Dec 2026: residual likelihood raised 2→3 after TST-002 failed (FND-001). Restore to 2 only after a passing retest of CTL-005. Impact stays 4.",
       "Treatment Rationale": "Mitigate: put remaining SaaS apps behind SSO and add HR-triggered deprovisioning.",
-      "Treatment Status": "Not started",
+      "Treatment Status": "In progress",
       "Review Date": "2027-01-15",
       "Simulated Approver": "Risk Committee (fictional), 16 Dec 2026",
       "Treatment Actions": [
@@ -672,7 +672,7 @@
       "Owner": "Head of IT",
       "Priority": "High",
       "Due Date": "2026-12-10",
-      "Status": "Not started",
+      "Status": "In progress",
       "Planned Response": "Inventory SaaS apps, enable SSO/SCIM, link HR leaver events to deprovisioning.",
       "Dependencies": "IdP licence tier (simulated)",
       "Validation Method": "Sample 10 leavers; confirm access removed within 24h.",

@@ -26,7 +26,8 @@
    "RDY-04 gap text corrected in Notion and snapshot (FND-006 closed)",
    "SIM-EV-013 and AUD-001: en dash replaced with \"to\" in Notion and snapshot",
    "SOC 2 rows display the Notion Summary (own words) field because the AICPA criterion text is licensed",
-   "NIST CSF 2.0 rows carry the full official subcategory text (public domain) from the Notion Official Reference field"
+   "NIST CSF 2.0 rows carry the full official subcategory text (public domain) from the Notion Official Reference field",
+   "ACT-002 status and R-002 treatment status set to In progress, to match FND-001 (In remediation)"
   ],
   "derivedFrom": "data/notion-full.json"
  },
@@ -78,7 +79,7 @@
     "residualLikelihood": 3,
     "residualImpact": 4,
     "treatment": "Mitigate",
-    "treatmentStatus": "Not started",
+    "treatmentStatus": "In progress",
     "treatmentRationale": "Mitigate: put remaining SaaS apps behind SSO and add HR-triggered deprovisioning.",
     "residualRationale": "16 Dec 2026: residual likelihood raised 2→3 after TST-002 failed (FND-001). Restore to 2 only after a passing retest of CTL-005. Impact stays 4.",
     "status": "Open",
@@ -389,7 +390,7 @@
     "owner": "Head of IT",
     "priority": "High",
     "due": "2026-12-10",
-    "status": "Not started",
+    "status": "In progress",
     "validation": "Sample 10 leavers; confirm access removed within 24h.",
     "risk": "R-002",
     "control": "CTL-005",
