@@ -115,7 +115,7 @@ All checks run on the server. Hidden buttons are not the control.
 | Expired evidence | Status Expired, or past refresh date and not accepted | Evidence Register |
 | Test pass rate | Pass ÷ (Pass + Fail + Partial); Not Tested reported separately | Control Tests |
 | Open findings by severity | Not Closed (Validated) or Risk accepted | Findings |
-| Risk trend | Unavailable until dated assessment history exists (rule 7) | n/a |
+| Risk trend | Current inherent score compared with Previous Inherent Score from the last dated assessment. Risks with no dated baseline are listed separately, not counted as unchanged. Shows Unavailable if no dated history exists (rule 7) | Enterprise Risk Register |
 
 Dates use `Africa/Johannesburg`. Every API metric returns its definition, source and the record IDs behind it.
 
